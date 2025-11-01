@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinic Appointment System</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 30px;
+        background: linear-gradient(to right, #e0f7fa, #ffffff);
+        color: #333;
+      }
+
+      h1 {
+        font-size: 28px;
+        color: #00796b;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        color: #004d40;
+        margin-top: 40px;
+        border-bottom: 2px solid #80cbc4;
+        padding-bottom: 5px;
+      }
+
+      form {
+        margin-bottom: 25px;
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      input,
+      select {
+        margin: 10px 5px;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #b2dfdb;
+        width: calc(25% - 20px);
+        transition: border-color 0.3s ease;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #00796b;
+        outline: none;
+      }
+
+      button {
+        padding: 10px 20px;
+        background: #00796b;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      button:hover {
+        background: #004d40;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        background: #ffffff;
+        margin-top: 15px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      th {
+        background-color: #00796b;
+        color: white;
+        padding: 12px;
+        text-align: left;
+      }
+
+      td {
+        border: 1px solid #ddd;
+        padding: 10px;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f1f1f1;
+      }
+
+      tr:hover {
+        background-color: #e0f2f1;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🏥 Clinic Appointment System</h1>
+
+    <h2>Add Patient</h2>
+    <form id="patientForm">
+      <input type="text" id="pname" placeholder="Name" required />
+      <input type="number" id="page" placeholder="Age" required />
+      <input type="text" id="pproblem" placeholder="Problem" required />
+      <input type="text" id="pcontact" placeholder="Contact" required />
+      <button type="submit">Add Patient</button>
+    </form>
+
+    <h2>Book Appointment</h2>
+    <form id="apptForm">
+      <select id="patientSelect" required></select>
+      <input type="text" id="doctor" placeholder="Doctor Name" required />
+      <input type="datetime-local" id="date" required />
+      <button type="submit">Book</button>
+    </form>
+
+    <h2>All Appointments</h2>
+    <table id="apptTable">
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script src="script.js"></script>
+  </body>
+</html>
